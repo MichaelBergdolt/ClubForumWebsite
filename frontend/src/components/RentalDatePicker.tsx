@@ -170,7 +170,7 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
             {otherDateError && <p className="text-red-400">{otherDateError}</p>}
           </div>
           <p id="datum-anderer-hinweis" className="text-xs text-gray-400">
-            Sonntag bis Donnerstag vermieten wir nur auf Anfrage. Wir prüfen, ob es klappt, und melden uns bei dir.
+            Sonntag bis Donnerstag vermieten wir nur auf Anfrage. Wir melden uns, sobald wir wissen, ob es klappt.
           </p>
         </>
       ) : (

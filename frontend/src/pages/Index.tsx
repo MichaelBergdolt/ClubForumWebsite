@@ -28,8 +28,8 @@ const Index = () => {
               Club Forum <span className="block">Böblingen</span>
             </h1>
             <p className="mt-7 max-w-[50ch] text-lg leading-relaxed text-haus-matt md:text-xl md:leading-relaxed">
-              Ein Fachwerkhaus mit Bar und Gewölbekeller in der Marktstraße{"\u00a0"}9. Hier feiern wir, und hier kannst du
-              feiern: auf unseren Events oder auf deiner eigenen Party.
+              In der Marktstraße{"\u00a0"}9 machen wir Partys, Barabende und Turniere. Für deine eigene Feier kannst du das
+              Forum auch mieten.
             </p>
             <div className="mt-10 max-w-2xl border-t border-haus-balken">
               <NextEventHint />
@@ -83,7 +83,7 @@ const Index = () => {
             <h2 className={heading}>Deine Party im Forum</h2>
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-haus-matt">
               Für deinen Geburtstag oder eine andere private Feier bekommst du Bar, Gastraum und Gewölbekeller für bis
-              zu 60 Leute, mitten in der Stadt.
+              zu 60 Leute.
             </p>
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-haus-matt">
               Ein Abend kostet <strong className="font-semibold text-haus-putz">350 €</strong>, für Schüler und
@@ -112,12 +112,12 @@ const Index = () => {
                 <h2 className={heading}>Wir sind das Forum</h2>
                 <div className="mt-5 max-w-[62ch] space-y-5 text-lg leading-relaxed text-haus-matt">
                   <p>
-                    Das Forum gibt es seit 1980. Heute machen es junge, ehrenamtliche Böblinger*innen für junge Leute:
-                    offene Barabende, Halloween und jedes Jahr die OFTAS.
+                    Das Forum gibt es seit 1980. Wir sind junge Böblinger*innen und machen das ehrenamtlich. Übers Jahr
+                    kommen so offene Barabende, Halloween und die OFTAS zusammen.
                   </p>
                   <p>
-                    Du willst mitmachen, bei Events helfen oder hast selbst eine Idee für eine Party? Komm auf ein Bier
-                    vorbei und quatsch uns an. Wir freuen uns über neue Gesichter.
+                    Wenn du mithelfen willst oder eine Idee für eine Party hast, quatsch uns beim nächsten Event einfach
+                    an. Am besten auf ein Bier.
                   </p>
                 </div>
                 <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg">
