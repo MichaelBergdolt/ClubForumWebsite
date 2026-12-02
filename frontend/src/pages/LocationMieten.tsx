@@ -14,7 +14,7 @@ const focusRing =
 const raumLayout = [
   { cell: "md:col-span-8", image: "aspect-[4/3] md:aspect-auto md:h-[30rem]" },
   { cell: "md:col-span-4", image: "aspect-[4/3] md:aspect-auto md:h-[30rem]" },
-  { cell: "md:col-span-12", image: "aspect-[4/3] md:aspect-[21/9]" },
+  { cell: "md:col-span-12", image: "aspect-[4/3] md:aspect-auto md:h-[30rem]" },
   { cell: "md:col-span-5", image: "aspect-[4/3] md:aspect-auto md:h-[24rem]" },
   { cell: "md:col-span-7", image: "aspect-[4/3] md:aspect-auto md:h-[24rem]" },
 ];
@@ -79,14 +79,21 @@ const LocationMieten = () => {
                   onClick={() => setOpenRoom(index)}
                   className={`group block self-start text-left ${focusRing} ${raumLayout[index]?.cell ?? "md:col-span-6"}`}
                 >
-                  <img
-                    src={raum.images[0]}
-                    alt={raum.title}
-                    loading="lazy"
-                    className={`w-full object-cover transition-[filter] duration-300 group-hover:brightness-110 ${
-                      raumLayout[index]?.image ?? "aspect-[4/3]"
-                    }`}
-                  />
+                  <span className={raum.preview ? "grid grid-cols-2 gap-4 md:grid-cols-[2fr_1fr_1fr]" : "block"}>
+                    {raum.images.slice(0, raum.preview ?? 1).map((src, i) => (
+                      <img
+                        key={src}
+                        src={src}
+                        alt={i === 0 ? raum.title : `${raum.title} bei einer Feier`}
+                        loading="lazy"
+                        className={`w-full object-cover transition-[filter] duration-300 group-hover:brightness-110 ${
+                          i === 0 ? "col-span-2 md:col-span-1" : ""
+                        } ${
+                          i > 0 ? "aspect-[4/5] md:aspect-auto md:h-[30rem]" : raumLayout[index]?.image ?? "aspect-[4/3]"
+                        }`}
+                      />
+                    ))}
+                  </span>
                   <span className="mt-4 flex items-baseline justify-between gap-4">
                     <span className="text-xl font-bold">{raum.title}</span>
                     {raum.images.length > 1 && (

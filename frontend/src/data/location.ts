@@ -2,6 +2,8 @@ export type LocationFeature = {
   title: string;
   description: string;
   images: string[];
+  // So viele Fotos stehen auf der Seite nebeneinander, Standard ist nur das erste
+  preview?: number;
 };
 
 export const ausstattung: LocationFeature[] = [
@@ -31,7 +33,12 @@ export const ausstattung: LocationFeature[] = [
   {
     title: "Gewölbekeller",
     description: "Hier wird getanzt. Sound- und Lichtanlage sind drin.",
-    images: ["/images/location/Gewölbekeller.png"]
+    images: [
+      "/images/location/Gewoelbekeller/Gewoelbekeller_1.jpg",
+      "/images/events/past_events/halloween_2025/halloween_2.jpg",
+      "/images/events/past_events/stadtfest_2025/Stadtfest_4.jpg"
+    ],
+    preview: 3
   },
   {
     title: "Küche und WCs",
