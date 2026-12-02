@@ -18,8 +18,8 @@ const Index = () => {
           <div className="lg:order-2 lg:relative">
             <img
               src="/images/location/Eingang.jpg"
-              alt="Abends vor der Tür in der Marktstraße 9, das Haus ist grün und rot beleuchtet"
-              className="h-72 w-full object-cover object-[50%_52%] sm:h-96 lg:absolute lg:inset-0 lg:h-full lg:object-[75%_60%]"
+              alt="Das Fachwerkhaus in der Marktstraße 9, nachts rot beleuchtet"
+              className="h-72 w-full object-cover object-right-bottom sm:h-96 lg:absolute lg:inset-0 lg:h-full"
             />
           </div>
 
