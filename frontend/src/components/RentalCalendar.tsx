@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useCalendarMonths, useAvailability, type CalendarMonth } from '@/hooks/useCalendarData';
+import { useCalendarMonths, useAvailability, type AvailabilityBlock, type CalendarMonth } from '@/hooks/useCalendarData';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-haus-lampe';
@@ -16,6 +16,22 @@ const Raute = ({ filled }: { filled: boolean }) => (
     />
   </svg>
 );
+
+// Freitag und Samstag eines Wochenend-Blocks, ohne bereits vergangene Tage
+const weekendDays = (block: AvailabilityBlock) => {
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, '0'))
+    .join('-');
+
+  return ['Freitag', 'Samstag']
+    .map((name, offset) => {
+      const date = new Date(`${block.startDate}T00:00:00Z`);
+      date.setUTCDate(date.getUTCDate() + offset);
+      return { name, iso: date.toISOString().slice(0, 10), short: `${date.getUTCDate()}.${date.getUTCMonth() + 1}.` };
+    })
+    .filter(({ iso }) => iso >= today);
+};
 
 const LoadingRows = () => (
   <div role="status">
@@ -145,7 +161,6 @@ const RentalCalendar = () => {
                 {blocks.map((block) => {
                   const isFree = block.status === 'FREI';
                   const label = block.label.replace(' - ', ' – ');
-                  const note = block.specialEvent ?? (isSingleDays ? null : block.subLabel);
 
                   if (!isFree) {
                     return (
@@ -160,25 +175,54 @@ const RentalCalendar = () => {
                     );
                   }
 
+                  const title = (
+                    <span className="flex flex-1 items-center gap-4">
+                      <Raute filled />
+                      <span className="sm:flex sm:items-baseline sm:gap-4">
+                        <span className="block text-lg font-semibold tabular-nums">{label}</span>
+                        {block.specialEvent && <span className="block text-haus-matt">{block.specialEvent}</span>}
+                      </span>
+                    </span>
+                  );
+
+                  if (isSingleDays) {
+                    return (
+                      <li key={block.id} className="border-b border-haus-balken">
+                        <Link
+                          to={`/kontakt?datum=${block.startDate}`}
+                          className={`group flex min-h-[68px] items-center gap-4 py-2 transition-colors hover:bg-haus-balken/40 ${focusRing}`}
+                        >
+                          {title}
+                          <span className="flex items-center gap-2 font-semibold text-haus-lampe">
+                            Anfragen
+                            <ArrowRight
+                              className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  }
+
                   return (
-                    <li key={block.id} className="border-b border-haus-balken">
-                      <Link
-                        to="/kontakt"
-                        className={`group flex min-h-[68px] items-center gap-4 py-2 transition-colors hover:bg-haus-balken/40 ${focusRing}`}
-                      >
-                        <Raute filled />
-                        <span className="flex-1 sm:flex sm:items-baseline sm:gap-4">
-                          <span className="block text-lg font-semibold tabular-nums">{label}</span>
-                          {note && <span className="block text-haus-matt">{note}</span>}
-                        </span>
-                        <span className="flex items-center gap-2 font-semibold text-haus-lampe">
-                          Anfragen
-                          <ArrowRight
-                            className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </Link>
+                    <li
+                      key={block.id}
+                      className="flex min-h-[68px] flex-col justify-center gap-3 border-b border-haus-balken py-3 sm:flex-row sm:items-center"
+                    >
+                      {title}
+                      <span className="flex gap-2">
+                        {weekendDays(block).map(({ name, iso, short }) => (
+                          <Link
+                            key={iso}
+                            to={`/kontakt?datum=${iso}`}
+                            aria-label={`${name}, ${short} anfragen`}
+                            className={`flex h-11 flex-1 items-center justify-center whitespace-nowrap border border-haus-lampe/50 px-1 text-sm font-semibold tabular-nums text-haus-lampe transition-colors hover:border-haus-lampe hover:bg-haus-lampe hover:text-haus-grund sm:min-w-[9.75rem] sm:px-3 sm:text-base sm:flex-none ${focusRing}`}
+                          >
+                            {name.slice(0, 2)} {short} anfragen
+                          </Link>
+                        ))}
+                      </span>
                     </li>
                   );
                 })}

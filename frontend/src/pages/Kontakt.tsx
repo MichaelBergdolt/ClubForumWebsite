@@ -7,19 +7,24 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapPin, Mail, MessageSquare, Map, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import GoogleMapsConsent from "@/components/GoogleMapsConsent";
 import SuccessToast from "@/components/ui/SuccessToast";
 import { useContactForm } from "@/hooks/useContactForm";
 
 const Kontakt = () => {
+  // /kontakt?datum=2027-01-08 kommt aus dem Mietkalender und füllt Anfrageart und Datum vor
+  const [searchParams] = useSearchParams();
+  const datumParam = searchParams.get("datum") ?? "";
+  const vorgewaehltesDatum = /^\d{4}-\d{2}-\d{2}$/.test(datumParam) ? datumParam : "";
+
   // State angepasst: 'anfrageArt' steuert das Dropdown, 'betreff' ist das Textfeld
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    anfrageArt: "", // Früher 'betreff'
+    anfrageArt: vorgewaehltesDatum ? "mietanfrage" : "", // Früher 'betreff'
     betreff: "",    // Neu: Freitextfeld
-    datum: "",
+    datum: vorgewaehltesDatum,
     nachricht: ""
   });
 
