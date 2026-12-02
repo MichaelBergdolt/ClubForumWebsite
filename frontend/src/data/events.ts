@@ -68,6 +68,16 @@ export const upcomingEvents: UpcomingEvent[] = highlights
 
 export const pastEvents: PastEvent[] = [
   {
+    title: "BarBroker 2026",
+    images: [
+      "/images/events/past_events/barbroker_2026/barbroker_1.jpg",
+      "/images/events/past_events/barbroker_2026/barbroker_2.jpg",
+      "/images/events/past_events/barbroker_2026/barbroker_3.jpg",
+      "/images/events/past_events/barbroker_2026/barbroker_4.jpg",
+      "/images/events/past_events/barbroker_2026/barbroker_5.jpg",
+    ]
+  },
+  {
     title: "Halloween 2026",
     images: [
       "/images/events/past_events/halloween_2026/halloween_1.jpg",
