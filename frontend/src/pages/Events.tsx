@@ -200,106 +200,110 @@ const Events = () => {
         </section>
       )}
 
-      {/* Kommende Events */}
-      <section className="py-20 bg-gradient-to-b from-gray-950 to-black">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-center mb-16 text-white">
-            Weitere Highlights
-          </h2>
+      {/* Kommende Events, nur solange welche anstehen */}
+      {upcomingEvents.length > 0 && (
+        <section className="py-20 bg-gradient-to-b from-gray-950 to-black">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-4xl font-bold text-center mb-16 text-white">
+              Weitere Highlights
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-7xl mx-auto">
-            {upcomingEvents.map((event, index) => (
-              <Card
-                key={index}
-                className="hover:shadow-xl transition-all duration-300 group overflow-hidden bg-gray-800/50 border-gray-700"
-              >
-                <div className="relative">
-                  <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-t-lg">
-                    {event.teaser === "barbroker" ? (
-                      <BarBrokerTeaser />
-                    ) : event.teaser === "mariokart" ? (
-                      <MarioKartTeaser />
-                    ) : event.image ? (
-                      <img
-                        src={event.image}
-                        alt={event.title}
-                        className="w-full h-full object-cover rounded-t-lg group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      // Platzhalter, bis es ein Bild gibt
-                      <div className="w-full h-full flex flex-col justify-end p-6 bg-gradient-to-br from-gray-900 via-gray-950 to-black">
-                        <span className="text-5xl font-bold text-white">{event.date}</span>
-                        <span className="mt-2 h-1 w-16 bg-accent-primary transition-all duration-500 group-hover:w-24" />
-                      </div>
-                    )}
-                  </AspectRatio>
-                </div>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="font-bold text-xl text-white">
-                      {event.title}
-                    </CardTitle>
-                  </div>
-
-                  {/* Event Details */}
-                  <div className="space-y-2 mt-4">
-                    {event.date && (
-                      <div className="flex items-center">
-                        <CalendarDays className="h-4 w-4 mr-2 text-accent-primary flex-shrink-0" />
-                        <span className="text-sm font-medium text-gray-300">
-                          {event.date}
-                        </span>
-                      </div>
-                    )}
-                    {event.time && (
-                      <div className="flex items-center">
-                        <Clock className="h-4 w-4 mr-2 text-accent-primary flex-shrink-0" />
-                        <span className="text-sm font-medium text-gray-300">
-                          {event.time}
-                        </span>
-                      </div>
-                    )}
-                    {event.locationName && (
-                      <div className="flex items-start gap-2">
-                        <MapPin className="h-4 w-4 text-accent-primary mt-[1px] flex-shrink-0" />
-                        <div className="text-sm font-medium text-gray-300 leading-tight">
-                          <div>{event.locationName}</div>
-                          {event.locationAddress && (
-                            <div className="text-sm font-medium text-gray-400">
-                              {event.locationAddress}
-                            </div>
-                          )}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-7xl mx-auto">
+              {upcomingEvents.map((event, index) => (
+                <Card
+                  key={index}
+                  className="hover:shadow-xl transition-all duration-300 group overflow-hidden bg-gray-800/50 border-gray-700"
+                >
+                  <div className="relative">
+                    <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-t-lg">
+                      {event.teaser === "barbroker" ? (
+                        <BarBrokerTeaser />
+                      ) : event.teaser === "mariokart" ? (
+                        <MarioKartTeaser />
+                      ) : event.image ? (
+                        <img
+                          src={event.image}
+                          alt={event.title}
+                          className="w-full h-full object-cover rounded-t-lg group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        // Platzhalter, bis es ein Bild gibt
+                        <div className="w-full h-full flex flex-col justify-end p-6 bg-gradient-to-br from-gray-900 via-gray-950 to-black">
+                          <span className="text-5xl font-bold text-white">{event.date}</span>
+                          <span className="mt-2 h-1 w-16 bg-accent-primary transition-all duration-500 group-hover:w-24" />
                         </div>
-                      </div>
-                    )}
-                    {event.price && (
-                      <div className="flex items-center">
-                        <Ticket className="h-4 w-4 mr-2 text-accent-primary flex-shrink-0" />
-                        <span className="text-sm font-medium text-gray-300">
-                          {event.price}
-                        </span>
-                      </div>
-                    )}
-                    {event.description && (
-                       <p className="text-gray-300 text-base leading-relaxed pt-1">
-                         {event.description}
-                       </p>
-                    )}
+                      )}
+                    </AspectRatio>
                   </div>
-                </CardHeader>
-                {/* <CardContent>
-                  <CardDescription className="text-gray-600 text-base leading-relaxed">
-                    {event.description}
-                  </CardDescription>
-                </CardContent> */}
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="font-bold text-xl text-white">
+                        {event.title}
+                      </CardTitle>
+                    </div>
 
-      {/* Event-Archiv */}
-      <section className="py-20 bg-gradient-to-b from-black to-gray-900">
+                    {/* Event Details */}
+                    <div className="space-y-2 mt-4">
+                      {event.date && (
+                        <div className="flex items-center">
+                          <CalendarDays className="h-4 w-4 mr-2 text-accent-primary flex-shrink-0" />
+                          <span className="text-sm font-medium text-gray-300">
+                            {event.date}
+                          </span>
+                        </div>
+                      )}
+                      {event.time && (
+                        <div className="flex items-center">
+                          <Clock className="h-4 w-4 mr-2 text-accent-primary flex-shrink-0" />
+                          <span className="text-sm font-medium text-gray-300">
+                            {event.time}
+                          </span>
+                        </div>
+                      )}
+                      {event.locationName && (
+                        <div className="flex items-start gap-2">
+                          <MapPin className="h-4 w-4 text-accent-primary mt-[1px] flex-shrink-0" />
+                          <div className="text-sm font-medium text-gray-300 leading-tight">
+                            <div>{event.locationName}</div>
+                            {event.locationAddress && (
+                              <div className="text-sm font-medium text-gray-400">
+                                {event.locationAddress}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                      {event.price && (
+                        <div className="flex items-center">
+                          <Ticket className="h-4 w-4 mr-2 text-accent-primary flex-shrink-0" />
+                          <span className="text-sm font-medium text-gray-300">
+                            {event.price}
+                          </span>
+                        </div>
+                      )}
+                      {event.description && (
+                         <p className="text-gray-300 text-base leading-relaxed pt-1">
+                           {event.description}
+                         </p>
+                      )}
+                    </div>
+                  </CardHeader>
+                  {/* <CardContent>
+                    <CardDescription className="text-gray-600 text-base leading-relaxed">
+                      {event.description}
+                    </CardDescription>
+                  </CardContent> */}
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Event-Archiv, schließt ohne Highlights farblich direkt an den Hero an */}
+      <section
+        className={`py-20 bg-gradient-to-b to-gray-900 ${upcomingEvents.length > 0 ? "from-black" : "from-gray-950"}`}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-center mb-16 text-white">
             So legendär waren unsere letzten Partys
