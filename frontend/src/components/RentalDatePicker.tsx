@@ -140,7 +140,7 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
         {[false, true].map((other) => (
           <label
             key={String(other)}
-            className="cursor-pointer rounded px-2 py-2 text-center text-sm font-medium text-gray-300 transition-colors hover:text-white has-[:checked]:bg-accent-primary has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white"
+            className="relative flex min-h-10 cursor-pointer items-center justify-center rounded px-2 py-2 text-center text-sm font-medium leading-tight text-balance text-gray-300 transition-colors hover:text-white has-[:checked]:bg-accent-primary has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white"
           >
             <input
               type="radio"
