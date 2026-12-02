@@ -32,6 +32,8 @@ export type UpcomingEvent = {
 
 export type PastEvent = {
   title: string;
+  // Für die hochkanten Kacheln auf der Startseite, falls das erste Bild dafür nicht taugt
+  portraitImage?: string;
   images: string[];
 };
 
@@ -79,6 +81,7 @@ export const pastEvents: PastEvent[] = [
   },
   {
     title: "Halloween 2026",
+    portraitImage: "/images/events/past_events/halloween_2026/halloween_5.jpg",
     images: [
       "/images/events/past_events/halloween_2026/halloween_1.jpg",
       "/images/events/past_events/halloween_2026/halloween_2.jpg",
@@ -90,6 +93,7 @@ export const pastEvents: PastEvent[] = [
   },
   {
     title: "Oftas 2025",
+    portraitImage: "/images/events/past_events/oftas_2025/oftas_3.jpg",
     images: [
       "/images/events/past_events/oftas_2025/oftas_1.jpg",
       "/images/events/past_events/oftas_2025/oftas_2.jpg",

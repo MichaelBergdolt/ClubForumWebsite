@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import StartLink from "@/components/StartLink";
 import { nextEvent, nextEventIsUpcoming, type EventConfig } from "@/data/events";
 
 // Signalfarbe passend zum jeweiligen Hero auf der Events-Seite
@@ -21,31 +20,22 @@ const shortDate = (event: EventConfig) => {
   return match ? `${match[1]}, ${match[2]}` : value;
 };
 
+// Ohne anstehendes Event führt die Zeile zu den Fotos der letzten
 const NextEventHint = () => {
-  if (!nextEventIsUpcoming) return null;
+  if (!nextEventIsUpcoming) {
+    return <StartLink to="/events" title="Unsere Events" text="Fotos von den letzten Abenden" />;
+  }
 
-  const color = dotColor(nextEvent);
   const date = shortDate(nextEvent);
+  const place = nextEvent.eventDetails.find((detail) => detail.icon === "MapPin")?.value.split("\n")[0];
 
   return (
-    <Link
+    <StartLink
       to="/events"
-      className="group inline-flex items-center gap-2.5 rounded-full bg-black/45 backdrop-blur-sm px-4 py-2 text-sm text-white ring-1 ring-white/15 transition-colors hover:bg-black/60 hover:ring-white/30"
-    >
-      <span className="relative flex h-2 w-2" aria-hidden="true">
-        <span className="absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping" style={{ backgroundColor: color }} />
-        <span className="relative h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
-      </span>
-      <span className="hidden sm:inline text-gray-300">Nächstes Event</span>
-      <span className="font-semibold">{nextEvent.title}</span>
-      {date && (
-        <>
-          <span className="text-gray-500" aria-hidden="true">·</span>
-          <span className="text-gray-300">{date}</span>
-        </>
-      )}
-      <ArrowRight className="h-4 w-4 text-gray-300 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-    </Link>
+      title={nextEvent.title}
+      text={`Nächstes Event: ${[date, place].filter(Boolean).join(", ")}`}
+      color={dotColor(nextEvent)}
+    />
   );
 };
 

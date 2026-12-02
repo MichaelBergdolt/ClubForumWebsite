@@ -1,23 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import Raute from '@/components/Raute';
 import { useCalendarMonths, useAvailability, type CalendarMonth } from '@/hooks/useCalendarData';
 import { freeDays } from '@/lib/rentalDays';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-haus-lampe';
 
-// Die Raute von der Bartheke: gefüllt = frei, nur Umriss = vergeben
-const Raute = ({ filled }: { filled: boolean }) => (
-  <svg viewBox="0 0 12 18" className="h-[18px] w-3 flex-shrink-0" aria-hidden="true">
-    <polygon
-      points="6,1 11,9 6,17 1,9"
-      className={filled ? 'fill-haus-lampe stroke-haus-lampe' : 'fill-none stroke-haus-stumm'}
-      strokeWidth="1.25"
-    />
-  </svg>
-);
-
+// Raute gefüllt = frei, nur Umriss = vergeben
 const LoadingRows = () => (
   <div role="status">
     <span className="sr-only">Termine werden geladen</span>

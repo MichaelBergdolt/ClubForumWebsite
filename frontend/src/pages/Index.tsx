@@ -1,127 +1,152 @@
-
-import Layout from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
+import Layout from "@/components/Layout";
 import NextEventHint from "@/components/NextEventHint";
+import StartLink from "@/components/StartLink";
+import { pastEvents } from "@/data/events";
+
+const heading = "text-3xl font-extrabold tracking-tight text-balance md:text-4xl [font-stretch:112%]";
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-haus-lampe";
+const textLink = `font-semibold text-haus-lampe underline decoration-haus-lampe/40 underline-offset-4 transition-colors hover:decoration-haus-lampe ${focusRing}`;
 
 const Index = () => {
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-fixed"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images/location/Bar/Bar_1.jpg')`
-          }}
-        />
-        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
-          <div className="mb-6 animate-fade-in">
-            <NextEventHint />
+      <div className="bg-haus-grund font-display text-haus-putz selection:bg-haus-lampe selection:text-haus-grund">
+        {/* Haustür */}
+        <section className="lg:grid lg:min-h-[min(calc(100vh-4rem),60rem)] lg:grid-cols-[7fr_5fr]">
+          <div className="lg:order-2 lg:relative">
+            <img
+              src="/images/location/Eingang.jpg"
+              alt="Abends vor der Tür in der Marktstraße 9, drinnen brennt Licht"
+              className="h-72 w-full object-cover object-[50%_68%] sm:h-96 lg:absolute lg:inset-0 lg:h-full lg:object-[60%_70%]"
+            />
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-shadow animate-fade-in">
-            Club Forum Böblingen
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 text-shadow animate-fade-in">
-            Deine Mietlocation & Event-Community in Böblingen
-          </p>
-          <Link to="/kontakt">
-            <Button size="lg" className="bg-accent-primary hover:bg-accent-primary/80 text-white font-semibold px-8 py-3 text-lg animate-fade-in">
-              Jetzt anfragen
-            </Button>
-          </Link>
-        </div>
-      </section>
 
-      {/* Über Uns Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-900 to-black text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-slide-in-left">
-              <h2 className="text-4xl font-bold text-white">Wir sind das Forum.</h2>
-              <p className="text-lg text-gray-300 leading-relaxed">
-                Das Club Forum ist DEINE Eventlocation in Böblingen – organisiert von jungen, 
-                ehrenamtlichen Böblinger*innen für junge Leute. Von offenen Bar-Abenden über 
-                legendäre Halloween-Partys bis zu den traditionellen Club Forum OFTAS.
-              </p>
-              <p className="text-lg text-gray-300 leading-relaxed">
-                Unser Zuhause ist die Marktstraße 9, wo wir auf zwei Ebenen Platz für bis zu 
-                60 Personen, unvergessliche Partys und unsere regelmäßigen Team-Treffen bieten.
-              </p>
-            </div>
-            <div className="animate-fade-in group overflow-hidden rounded-lg shadow-xl">
-              <img 
-                src="/images/Forum_Team.jpg"  
-                alt="Club Forum Team" 
-                className="w-full h-auto group-hover:scale-105 transition-transform duration-500"
+          <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-12 lg:py-16 2xl:px-20">
+            <h1 className="text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl xl:text-8xl [font-stretch:118%]">
+              Club Forum <span className="block">Böblingen</span>
+            </h1>
+            <p className="mt-7 max-w-[50ch] text-lg leading-relaxed text-haus-matt md:text-xl md:leading-relaxed">
+              Ein Fachwerkhaus mit Bar und Gewölbekeller in der Marktstraße{"\u00a0"}9. Hier feiern wir, und hier kannst du
+              feiern: auf unseren Events oder auf deiner eigenen Party.
+            </p>
+            <div className="mt-10 max-w-2xl border-t border-haus-balken">
+              <NextEventHint />
+              <StartLink
+                to="/location-mieten"
+                title="Forum mieten"
+                text="350 € pro Abend, freie Termine stehen im Kalender"
               />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Unsere Angebote Section */}
-      <section className="py-20 bg-gradient-to-b from-black to-gray-900 text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">Was geht bei uns?</h2>
+        {/* Letzte Events */}
+        <section className="border-t border-haus-balken py-16 md:py-24">
+          <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+              <h2 className={heading}>Zuletzt bei uns</h2>
+              <Link to="/events" className={textLink}>
+                Alle Events und Fotos
+              </Link>
+            </div>
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 md:grid-cols-[2fr_1fr_1fr]">
+              {pastEvents.slice(0, 3).map((event, index) => (
+                <li key={event.title} className={index === 0 ? "col-span-2 md:col-span-1" : ""}>
+                  <Link to="/events" className={`group block ${focusRing}`}>
+                    <img
+                      src={index === 0 ? event.images[0] : event.portraitImage ?? event.images[0]}
+                      alt=""
+                      loading="lazy"
+                      className={`w-full object-cover transition-[filter] duration-300 group-hover:brightness-110 md:aspect-auto md:h-[22rem] lg:h-[28rem] ${
+                        index === 0 ? "aspect-[4/3]" : "aspect-[4/5]"
+                      }`}
+                    />
+                    <span className="mt-3 block text-lg font-bold md:text-xl">{event.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-accent-primary bg-gray-800/50 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bold text-white group-hover:text-accent-primary transition-colors">
-                  Feier deine Party bei uns!
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <CardDescription className="text-gray-300 text-lg mb-6">
-                  Miete das Forum für deinen Geburtstag oder deine private Feier. 
-                  Zentral gelegen, mit Gewölbekeller, Bar und Platz für bis zu 60 Personen.
-                </CardDescription>
-                <Link to="/location-mieten">
-                  <Button className="bg-accent-primary hover:bg-accent-primary/80 text-white font-semibold">
-                    Alle Details & Preise
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+        </section>
 
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-accent-primary bg-gray-800/50 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bold text-white group-hover:text-accent-primary transition-colors">
-                  Unsere Events
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <CardDescription className="text-gray-300 text-lg mb-6">
-                  Wir veranstalten legendäre Partys wie die OFTAS, Halloween und mehr. 
-                  Erlebe die besten Nächte des Jahres mit uns.
-                </CardDescription>
-                <Link to="/events">
-                  <Button className="bg-accent-primary hover:bg-accent-primary/80 text-white font-semibold">
-                    Zu den Events & Fotos
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+        {/* Mieten */}
+        <section className="border-t border-haus-balken lg:grid lg:grid-cols-[7fr_5fr]">
+          <img
+            src="/images/location/Bar/Bar_4.jpg"
+            alt="Die Bar im Forum"
+            loading="lazy"
+            className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[36rem]"
+          />
+          <div className="flex flex-col justify-center px-4 py-14 sm:px-6 lg:px-12 xl:px-16">
+            <h2 className={heading}>Deine Party im Forum</h2>
+            <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-haus-matt">
+              Für deinen Geburtstag oder eine andere private Feier bekommst du Bar, Gastraum und Gewölbekeller für bis
+              zu 60 Leute, mitten in der Stadt.
+            </p>
+            <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-haus-matt">
+              Ein Abend kostet <strong className="font-semibold text-haus-putz">350 €</strong>, für Schüler und
+              Studenten <strong className="font-semibold text-haus-putz">250 €</strong>.
+            </p>
+            <Link
+              to="/location-mieten"
+              className={`mt-8 inline-flex h-12 items-center self-start bg-accent-primary px-7 font-semibold text-white transition-colors hover:bg-accent-tertiary ${focusRing}`}
+            >
+              Freie Termine ansehen
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Team Section */}
-      <section className="py-20 bg-black text-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-4xl font-bold mb-6">Komm auf ein Bier vorbei – Werde Mitglied!</h2>
-        <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-          Du hast Lust, das Forum mitzugestalten, bei Events mitzuhelfen oder vielleicht sogar deine eigene 
-          Partyidee umzusetzen? Dann quatsch uns einfach bei einer unserer Veranstaltungen an – wir freuen 
-          uns immer über neue Gesichter!
-        </p>
+        {/* Team */}
+        <section className="border-t border-haus-balken py-16 md:py-24">
+          <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+            <img
+              src="/images/Forum_Team.jpg"
+              alt="Das Team vom Club Forum auf einer Bank im Hof"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover object-[50%_45%] md:aspect-[2/1]"
+            />
+            <div className="mt-10 grid gap-12 md:grid-cols-[1fr_16rem] md:gap-16 lg:grid-cols-[1fr_20rem]">
+              <div>
+                <h2 className={heading}>Wir sind das Forum</h2>
+                <div className="mt-5 max-w-[62ch] space-y-5 text-lg leading-relaxed text-haus-matt">
+                  <p>
+                    Das Forum gibt es seit 1980. Heute machen es junge, ehrenamtliche Böblinger*innen für junge Leute:
+                    offene Barabende, Halloween und jedes Jahr die OFTAS.
+                  </p>
+                  <p>
+                    Du willst mitmachen, bei Events helfen oder hast selbst eine Idee für eine Party? Komm auf ein Bier
+                    vorbei und quatsch uns an. Wir freuen uns über neue Gesichter.
+                  </p>
+                </div>
+                <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+                  <Link to="/kontakt" className={textLink}>
+                    Schreib uns
+                  </Link>
+                  <a
+                    href="https://www.instagram.com/club_forumbb"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={textLink}
+                  >
+                    @club_forumbb auf Instagram
+                  </a>
+                </p>
+              </div>
+              <figure className="max-w-xs">
+                <img
+                  src="/images/events/past_events/forum_fortyfive_2025/forum_fortyfive_2.jpeg"
+                  alt="Altes gelbes Club-Forum-Programm für ein Konzert am 12. September 1987"
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover"
+                />
+                <figcaption className="mt-3 text-haus-matt">Aus dem Archiv: Konzert auf dem Marktplatz, 1987</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
       </div>
-      </section>
     </Layout>
   );
 };
