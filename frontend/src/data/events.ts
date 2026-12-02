@@ -68,7 +68,7 @@ export const upcomingEvents: UpcomingEvent[] = highlights
 
 export const pastEvents: PastEvent[] = [
   {
-    title: "BarBroker 2026",
+    title: "BarBroker Premiere",
     images: [
       "/images/events/past_events/barbroker_2026/barbroker_1.jpg",
       "/images/events/past_events/barbroker_2026/barbroker_2.jpg",
