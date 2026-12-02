@@ -8,15 +8,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { MapPin, Mail, MessageSquare, Map, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import RentalDatePicker from "@/components/RentalDatePicker";
 import GoogleMapsConsent from "@/components/GoogleMapsConsent";
 import SuccessToast from "@/components/ui/SuccessToast";
 import { useContactForm } from "@/hooks/useContactForm";
 
 const Kontakt = () => {
-  // /kontakt?datum=2027-01-08 kommt aus dem Mietkalender und füllt Anfrageart und Datum vor
+  // /kontakt?datum=2027-01-08 kommt aus dem Mietkalender und füllt Anfrageart und Datum vor.
+  // Ins Formular kommt das Datum erst, wenn RentalDatePicker es als frei bestätigt hat
   const [searchParams] = useSearchParams();
   const datumParam = searchParams.get("datum") ?? "";
-  const vorgewaehltesDatum = /^\d{4}-\d{2}-\d{2}$/.test(datumParam) ? datumParam : "";
+  const vorgewaehltesDatum =
+    /^\d{4}-\d{2}-\d{2}$/.test(datumParam) && !Number.isNaN(Date.parse(datumParam)) ? datumParam : "";
+  const [wunschDatum, setWunschDatum] = useState(vorgewaehltesDatum);
 
   // State angepasst: 'anfrageArt' steuert das Dropdown, 'betreff' ist das Textfeld
   const [formData, setFormData] = useState({
@@ -24,7 +28,7 @@ const Kontakt = () => {
     email: "",
     anfrageArt: vorgewaehltesDatum ? "mietanfrage" : "", // Früher 'betreff'
     betreff: "",    // Neu: Freitextfeld
-    datum: vorgewaehltesDatum,
+    datum: "",
     nachricht: ""
   });
 
@@ -92,6 +96,7 @@ const Kontakt = () => {
       setShowSuccess(true);
 
       // Reset form
+      setWunschDatum("");
       setFormData({
         name: "",
         email: "",
@@ -193,12 +198,13 @@ const Kontakt = () => {
                   {/* Conditional: Datum nur bei Mietanfrage */}
                   {formData.anfrageArt === "mietanfrage" && (
                     <div className="space-y-2 animate-in fade-in slide-in-from-top-2">
-                      <Label htmlFor="datum" className="text-gray-200">Gewünschtes Datum</Label>
-                      <Input
-                        id="datum"
-                        type="date"
+                      <RentalDatePicker
                         value={formData.datum}
-                        onChange={(e) => handleInputChange("datum", e.target.value)}
+                        initialDate={wunschDatum}
+                        onChange={(date) => {
+                          setWunschDatum(date);
+                          handleInputChange("datum", date);
+                        }}
                       />
                     </div>
                   )}

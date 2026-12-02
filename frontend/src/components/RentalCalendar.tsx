@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useCalendarMonths, useAvailability, type AvailabilityBlock, type CalendarMonth } from '@/hooks/useCalendarData';
+import { useCalendarMonths, useAvailability, type CalendarMonth } from '@/hooks/useCalendarData';
+import { freeDays } from '@/lib/rentalDays';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-haus-lampe';
@@ -16,22 +17,6 @@ const Raute = ({ filled }: { filled: boolean }) => (
     />
   </svg>
 );
-
-// Freitag und Samstag eines Wochenend-Blocks, ohne bereits vergangene Tage
-const weekendDays = (block: AvailabilityBlock) => {
-  const now = new Date();
-  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
-    .map((part) => String(part).padStart(2, '0'))
-    .join('-');
-
-  return ['Freitag', 'Samstag']
-    .map((name, offset) => {
-      const date = new Date(`${block.startDate}T00:00:00Z`);
-      date.setUTCDate(date.getUTCDate() + offset);
-      return { name, iso: date.toISOString().slice(0, 10), short: `${date.getUTCDate()}.${date.getUTCMonth() + 1}.` };
-    })
-    .filter(({ iso }) => iso >= today);
-};
 
 const LoadingRows = () => (
   <div role="status">
@@ -212,14 +197,14 @@ const RentalCalendar = () => {
                     >
                       {title}
                       <span className="flex gap-2">
-                        {weekendDays(block).map(({ name, iso, short }) => (
+                        {freeDays(block, false).map(({ weekday, iso, short }) => (
                           <Link
                             key={iso}
                             to={`/kontakt?datum=${iso}`}
-                            aria-label={`${name}, ${short} anfragen`}
+                            aria-label={`${weekday}, ${short} anfragen`}
                             className={`flex h-11 flex-1 items-center justify-center whitespace-nowrap border border-haus-lampe/50 px-1 text-sm font-semibold tabular-nums text-haus-lampe transition-colors hover:border-haus-lampe hover:bg-haus-lampe hover:text-haus-grund sm:min-w-[9.75rem] sm:px-3 sm:text-base sm:flex-none ${focusRing}`}
                           >
-                            {name.slice(0, 2)} {short} anfragen
+                            {weekday.slice(0, 2)} {short} anfragen
                           </Link>
                         ))}
                       </span>
