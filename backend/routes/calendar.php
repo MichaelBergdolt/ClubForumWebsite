@@ -61,7 +61,9 @@ try {
         $month = (int)($_GET['month'] ?? date('n'));
         
         $timeMin = date('c', strtotime("$year-$month-01 00:00:00"));
-        $timeMax = date('c', strtotime("$year-$month-01 23:59:59 +1 month -1 day"));
+        // Zwei Tage über das Monatsende hinaus: Ein Wochenende ab Freitag, dem letzten Tag im Monat,
+        // reicht bis Sonntag, den 2. des Folgemonats
+        $timeMax = date('c', strtotime("$year-$month-01 23:59:59 +1 month +1 day"));
 
         $optParams = [
             'singleEvents' => true,
