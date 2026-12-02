@@ -44,8 +44,26 @@ const LocationMieten = () => {
         </div>
       </section>
 
-      {/* Ausstattung */}
+      {/* Verfügbarkeitskalender */}
       <section className="py-20 bg-gradient-to-b from-gray-900 to-black text-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <RentalCalendar />
+        </div>
+      </section>
+
+      {/* Visual Separator */}
+      <div className="relative py-0 bg-black">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-center">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent-secondary/30 to-transparent"></div>
+            <div className="mx-6 w-3 h-3 bg-accent-secondary rounded-full"></div>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent-secondary/30 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Ausstattung */}
+      <section className="py-20 bg-black text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <h2 className="text-5xl font-bold mb-6 text-white">
@@ -171,24 +189,6 @@ const LocationMieten = () => {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Visual Separator */}
-      <div className="relative py-0 bg-black">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-center">
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent-secondary/30 to-transparent"></div>
-            <div className="mx-6 w-3 h-3 bg-accent-secondary rounded-full"></div>
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent-secondary/30 to-transparent"></div>
-          </div>
-        </div>
-      </div>
-
-      {/* Verfügbarkeitskalender */}
-      <section className="py-20 bg-gradient-to-b from-black to-gray-900 text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <RentalCalendar />
         </div>
       </section>
 
