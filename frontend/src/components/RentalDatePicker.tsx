@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAvailability, useCalendarMonths } from "@/hooks/useCalendarData";
-import { freeDays, monthKeyOf } from "@/lib/rentalDays";
+import { freeDays, isFridayOrSaturday, monthKeyOf, today } from "@/lib/rentalDays";
 
 // Radix-Select erlaubt keinen leeren Wert
 const OPEN = "offen";
@@ -19,13 +20,20 @@ type RentalDatePickerProps = {
   value: string;
   // Wunschtermin, z. B. aus dem Mietkalender. Wird erst übernommen, wenn er wirklich frei ist
   initialDate: string;
-  onChange: (date: string) => void;
+  // Mit "Anderer Tag" starten, auch ohne Wunschtermin
+  startWithOtherDay?: boolean;
+  // error ist gesetzt, solange ein eingegebener Tag nicht angefragt werden kann
+  onChange: (date: string, error?: string) => void;
 };
 
-const RentalDatePicker = ({ value, initialDate, onChange }: RentalDatePickerProps) => {
+const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onChange }: RentalDatePickerProps) => {
   const { months, settings, loading: monthsLoading, error: monthsError } = useCalendarMonths();
   const [monthKey, setMonthKey] = useState("");
-  const [pending, setPending] = useState(initialDate);
+  const [isOtherDay, setIsOtherDay] = useState(
+    initialDate ? !isFridayOrSaturday(initialDate) : startWithOtherDay
+  );
+  const [otherDate, setOtherDate] = useState(isOtherDay ? initialDate : "");
+  const [pending, setPending] = useState(isOtherDay ? "" : initialDate);
   const [takenDate, setTakenDate] = useState("");
 
   const isSingleDays = settings?.bookingMode === "SINGLE_DAYS";
@@ -67,6 +75,33 @@ const RentalDatePicker = ({ value, initialDate, onChange }: RentalDatePickerProp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending, monthsLoading, monthsError, months, month, loading, error, days, isSingleDays]);
 
+  // Andere Tage stehen nicht in der Verfügbarkeit, nur Wochentag und Mietmonat lassen sich hier prüfen
+  const otherDateError = useMemo(() => {
+    if (!otherDate || monthsLoading || monthsError) return "";
+    if (otherDate < today()) return "Dieser Tag ist schon vorbei.";
+    if (isFridayOrSaturday(otherDate)) return "Freitage und Samstage findest du unter „Freitag oder Samstag“.";
+    const [year, monthNumber] = otherDate.split("-").map(Number);
+    if (!months.some((m) => m.year === year && m.month === monthNumber)) {
+      return "In diesem Monat vermieten wir nicht. Möglich ist Januar bis Mai und September bis November.";
+    }
+    return "";
+  }, [otherDate, months, monthsLoading, monthsError]);
+
+  useEffect(() => {
+    if (!isOtherDay || monthsLoading) return;
+    onChange(otherDateError ? "" : otherDate, otherDateError);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOtherDay, otherDate, otherDateError, monthsLoading]);
+
+  const handleMode = (other: boolean) => {
+    setIsOtherDay(other);
+    setPending("");
+    setTakenDate("");
+    setMonthKey("");
+    setOtherDate("");
+    onChange("");
+  };
+
   const handleMonth = (key: string) => {
     setPending("");
     setTakenDate("");
@@ -101,53 +136,94 @@ const RentalDatePicker = ({ value, initialDate, onChange }: RentalDatePickerProp
   return (
     <fieldset className="space-y-2">
       <legend className="text-sm font-medium text-gray-200">Gewünschtes Datum</legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="datum-monat" className="sr-only">Monat</Label>
-          <Select value={monthKey} onValueChange={handleMonth} disabled={monthsLoading}>
-            <SelectTrigger id="datum-monat">
-              <SelectValue placeholder={monthsLoading ? "Wird geladen..." : "Monat wählen"} />
-            </SelectTrigger>
-            <SelectContent>
-              {months.map((m) => (
-                <SelectItem key={`${m.year}-${m.month}`} value={`${m.year}-${m.month}`}>
-                  {m.label} {m.year}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <Label htmlFor="datum-tag" className="sr-only">Freier Termin</Label>
-          <Select value={value} onValueChange={handleDay} disabled={days.length === 0}>
-            <SelectTrigger id="datum-tag">
-              <SelectValue placeholder={dayPlaceholder} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={OPEN}>Noch offen</SelectItem>
-              {days.map((day) => (
-                <SelectItem key={day.iso} value={day.iso}>
-                  {formatDay(day.iso)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+      <div className="grid grid-cols-2 gap-1 rounded-md bg-gray-900 p-1">
+        {[false, true].map((other) => (
+          <label
+            key={String(other)}
+            className="cursor-pointer rounded px-2 py-2 text-center text-sm font-medium text-gray-300 transition-colors hover:text-white has-[:checked]:bg-accent-primary has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white"
+          >
+            <input
+              type="radio"
+              name="datum-art"
+              className="sr-only"
+              checked={isOtherDay === other}
+              onChange={() => handleMode(other)}
+            />
+            {other ? "Anderer Tag" : "Freitag oder Samstag"}
+          </label>
+        ))}
       </div>
-      <div aria-live="polite" className="text-sm">
-        {takenDate && (
-          <p className="text-red-400">{formatDay(takenDate)} ist nicht verfügbar. Wähle bitte einen anderen Termin.</p>
-        )}
-        {month && !loading && !takenDate && error && (
-          <p className="text-red-400">Die Termine für diesen Monat konnten nicht geladen werden.</p>
-        )}
-        {month && !loading && !takenDate && !error && days.length === 0 && (
-          <p className="text-gray-300">In diesem Monat ist nichts mehr frei.</p>
-        )}
-      </div>
-      <p className="text-xs text-gray-400">
-        Zur Auswahl stehen nur freie Termine. Andere Tage kannst du in der Nachricht anfragen.
-      </p>
+
+      {isOtherDay ? (
+        <>
+          <Label htmlFor="datum-anderer" className="sr-only">Wunschtag</Label>
+          <Input
+            id="datum-anderer"
+            type="date"
+            min={today()}
+            value={otherDate}
+            onChange={(e) => setOtherDate(e.target.value)}
+            aria-invalid={otherDateError !== ""}
+            aria-describedby="datum-anderer-hinweis"
+          />
+          <div aria-live="polite" className="text-sm">
+            {otherDateError && <p className="text-red-400">{otherDateError}</p>}
+          </div>
+          <p id="datum-anderer-hinweis" className="text-xs text-gray-400">
+            Sonntag bis Donnerstag vermieten wir nur auf Anfrage. Wir prüfen, ob es klappt, und melden uns bei dir.
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="datum-monat" className="sr-only">Monat</Label>
+              <Select value={monthKey} onValueChange={handleMonth} disabled={monthsLoading}>
+                <SelectTrigger id="datum-monat">
+                  <SelectValue placeholder={monthsLoading ? "Wird geladen..." : "Monat wählen"} />
+                </SelectTrigger>
+                <SelectContent>
+                  {months.map((m) => (
+                    <SelectItem key={`${m.year}-${m.month}`} value={`${m.year}-${m.month}`}>
+                      {m.label} {m.year}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="datum-tag" className="sr-only">Freier Termin</Label>
+              <Select value={value} onValueChange={handleDay} disabled={days.length === 0}>
+                <SelectTrigger id="datum-tag">
+                  <SelectValue placeholder={dayPlaceholder} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={OPEN}>Noch offen</SelectItem>
+                  {days.map((day) => (
+                    <SelectItem key={day.iso} value={day.iso}>
+                      {formatDay(day.iso)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div aria-live="polite" className="text-sm">
+            {takenDate && (
+              <p className="text-red-400">{formatDay(takenDate)} ist nicht verfügbar. Wähle bitte einen anderen Termin.</p>
+            )}
+            {month && !loading && !takenDate && error && (
+              <p className="text-red-400">Die Termine für diesen Monat konnten nicht geladen werden.</p>
+            )}
+            {month && !loading && !takenDate && !error && days.length === 0 && (
+              <p className="text-gray-300">In diesem Monat ist nichts mehr frei.</p>
+            )}
+          </div>
+          <p className="text-xs text-gray-400">
+            Zur Auswahl stehen nur freie Termine.
+          </p>
+        </>
+      )}
     </fieldset>
   );
 };

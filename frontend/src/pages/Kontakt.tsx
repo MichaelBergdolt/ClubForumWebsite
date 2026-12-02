@@ -20,13 +20,16 @@ const Kontakt = () => {
   const datumParam = searchParams.get("datum") ?? "";
   const vorgewaehltesDatum =
     /^\d{4}-\d{2}-\d{2}$/.test(datumParam) && !Number.isNaN(Date.parse(datumParam)) ? datumParam : "";
+  // /kontakt?datum=anderer öffnet die Anfrage für einen Tag unter der Woche
+  const istAndererTag = datumParam === "anderer";
+  const [datumError, setDatumError] = useState("");
   const [wunschDatum, setWunschDatum] = useState(vorgewaehltesDatum);
 
   // State angepasst: 'anfrageArt' steuert das Dropdown, 'betreff' ist das Textfeld
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    anfrageArt: vorgewaehltesDatum ? "mietanfrage" : "", // Früher 'betreff'
+    anfrageArt: vorgewaehltesDatum || istAndererTag ? "mietanfrage" : "", // Früher 'betreff'
     betreff: "",    // Neu: Freitextfeld
     datum: "",
     nachricht: ""
@@ -75,7 +78,9 @@ const Kontakt = () => {
     if (!formData.nachricht.trim()) newErrors.nachricht = "Nachricht ist erforderlich";
 
     setErrors(newErrors);
-    return Object.values(newErrors).every((error) => error === "");
+    // Die Meldung dazu steht direkt am Datumsfeld
+    const datumOk = formData.anfrageArt !== "mietanfrage" || datumError === "";
+    return datumOk && Object.values(newErrors).every((error) => error === "");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -97,6 +102,7 @@ const Kontakt = () => {
 
       // Reset form
       setWunschDatum("");
+      setDatumError("");
       setFormData({
         name: "",
         email: "",
@@ -201,8 +207,10 @@ const Kontakt = () => {
                       <RentalDatePicker
                         value={formData.datum}
                         initialDate={wunschDatum}
-                        onChange={(date) => {
+                        startWithOtherDay={istAndererTag}
+                        onChange={(date, error = "") => {
                           setWunschDatum(date);
+                          setDatumError(error);
                           handleInputChange("datum", date);
                         }}
                       />

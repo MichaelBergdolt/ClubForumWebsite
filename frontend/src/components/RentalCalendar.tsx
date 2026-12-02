@@ -217,7 +217,17 @@ const RentalCalendar = () => {
         </>
       )}
 
-      <p className="mt-5 max-w-[65ch] text-[15px] leading-relaxed text-haus-matt">
+      <p className="mt-5">
+        Lieber unter der Woche?{' '}
+        <Link
+          to="/kontakt?datum=anderer"
+          className={`font-semibold text-haus-lampe underline decoration-haus-lampe/40 underline-offset-4 hover:decoration-haus-lampe ${focusRing}`}
+        >
+          Anderen Tag anfragen
+        </Link>
+      </p>
+
+      <p className="mt-4 max-w-[65ch] text-[15px] leading-relaxed text-haus-matt">
         Jede Vermietung ist für uns mit viel Organisation verbunden. Deshalb können wir einen freien Termin nicht
         immer garantieren. Die endgültige Zu- oder Absage bekommst du nach deiner Anfrage zeitnah per E-Mail.
       </p>

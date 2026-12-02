@@ -8,7 +8,7 @@ const addDays = (iso: string, days: number) => {
   return date.toISOString().slice(0, 10);
 };
 
-const today = () => {
+export const today = () => {
   const now = new Date();
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
 };
@@ -38,3 +38,5 @@ export const monthKeyOf = (iso: string, isSingleDays: boolean) => {
   const [year, month] = (!isSingleDays && isSaturday ? addDays(iso, -1) : iso).split("-").map(Number);
   return `${year}-${month}`;
 };
+
+export const isFridayOrSaturday = (iso: string) => [5, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay());
