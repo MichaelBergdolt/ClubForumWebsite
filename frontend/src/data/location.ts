@@ -7,7 +7,7 @@ export type LocationFeature = {
 export const ausstattung: LocationFeature[] = [
   {
     title: "Bar",
-    description: "Der perfekte Treffpunkt inkl. Gläsern, Mehrwegbechern, Kühlschränken & Spülmaschine.",
+    description: "Mit Gläsern, Mehrwegbechern, Kühlschränken und Spülmaschine.",
     images: [
       "/images/location/Bar/Bar_1.jpg",
       "/images/location/Bar/Bar_2.jpg",
@@ -21,7 +21,7 @@ export const ausstattung: LocationFeature[] = [
   },
   {
     title: "Gastraum", 
-    description: "Dein Spot für Beerpong, Chillen und mehr. Tische & Stühle kannst du flexibel anordnen.",
+    description: "Zum Sitzen oder für Beerpong. Tische und Stühle kannst du umstellen, wie du sie brauchst.",
     images: [
       "/images/location/Gastraum/Gastraum_1.jpg",
       "/images/location/Gastraum/Gastraum_2.jpg",
@@ -30,17 +30,17 @@ export const ausstattung: LocationFeature[] = [
   },
   {
     title: "Gewölbekeller",
-    description: "Unser Herzstück! Der Dancefloor mit satter Sound- & Lichtanlage für die ganze Nacht.",
+    description: "Hier wird getanzt. Sound- und Lichtanlage sind drin.",
     images: ["/images/location/Gewölbekeller.png"]
   },
   {
-    title: "Küche & Sanitär",
-    description: "Voll ausgestattete Küche mit Herd und Kühlschränken sowie getrennte WCs.",
+    title: "Küche und WCs",
+    description: "Küche mit Herd und Kühlschränken, getrennte WCs.",
     images: ["/images/location/Küche.png"]
   },
   {
     title: "Außenbereich",
-    description: "Genieße die frische Luft auf unserer Terrasse. Ideal für den Sommer!",
+    description: "Eine Terrasse zum Draußensitzen.",
     images: ["/images/location/Forum_Außenbereich.jpg"]
   }
 ];

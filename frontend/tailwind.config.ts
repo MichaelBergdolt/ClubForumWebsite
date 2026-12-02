@@ -61,7 +61,16 @@ export default {
 				},
 				'accent-secondary': 'hsl(var(--accent-secondary))',
 				'accent-tertiary': 'hsl(var(--accent-tertiary))',
-				'accent-quaternary': 'hsl(var(--accent-quaternary))'
+				'accent-quaternary': 'hsl(var(--accent-quaternary))',
+				// Farben aus dem Haus: dunkles Holz, Putz, Lampen über der Bar
+				haus: {
+					grund: '#120f0d',
+					balken: '#352c26',
+					putz: '#f1e9dd',
+					matt: '#b8ab9d',
+					stumm: '#8d8176',
+					lampe: '#f2a23a'
+				}
 			},
 			fontFamily: {
 				sans: ['Inter', 'system-ui', 'sans-serif'],
