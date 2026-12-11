@@ -38,6 +38,8 @@ $anfrageArt = trim($data['anfrageArt']); // 'mietanfrage' oder 'allgemein'
 $betreffRaw = isset($data['betreff']) ? trim($data['betreff']) : ''; // Freitext-Betreff
 $nachricht  = trim($data['nachricht']);
 $datum      = isset($data['datum']) ? trim($data['datum']) : null;
+// Nur gesetzt, wenn die freien Termine im Formular nicht geladen werden konnten
+$datumUnbekannt = !empty($data['datumUnbekannt']);
 
 // -----------------------------
 // 4. Validierung
@@ -78,17 +80,24 @@ if (empty($recipient)) {
 // Datum formatieren (deutsch), falls vorhanden
 $datumFormatiert = '';
 if (!empty($datum)) {
-    $dateTime = DateTime::createFromFormat('Y-m-d', $datum);
-    if ($dateTime !== false) {
+    $dateTime = DateTime::createFromFormat('!Y-m-d', $datum);
+    if ($dateTime !== false && $dateTime->format('Y-m-d') === $datum) {
         $datumFormatiert = $dateTime->format('d.m.Y');
     }
 }
 
+// Mietanfragen brauchen ein gültiges Datum. Ausnahme: Das Formular konnte die freien Termine nicht laden
+if ($anfrageArt === 'mietanfrage' && $datumFormatiert === '' && !$datumUnbekannt) {
+    http_response_code(422);
+    echo json_encode(["error" => "Datum required for rental request"]);
+    exit;
+}
+
 // Betreff für die E-Mail an den Verein generieren
 if ($anfrageArt === 'mietanfrage') {
-    // Wenn Datum da: "Mietanfrage 12.12.2024", sonst "Mietanfrage (Datum offen)"
+    // Wenn Datum da: "Mietanfrage 12.12.2024", sonst "Mietanfrage (Datum in der Nachricht)"
     $mailSubject = 'Mietanfrage';
-    $mailSubject .= $datumFormatiert ? " " . $datumFormatiert : " (Datum offen)";
+    $mailSubject .= $datumFormatiert ? " " . $datumFormatiert : " (Datum in der Nachricht)";
 } else {
     // Bei Allgemein den eingegebenen Betreff nutzen
     $mailSubject = "Anfrage: " . $betreffRaw;
@@ -135,7 +144,7 @@ try {
     $bodyContent = "Name: {$name}\n";
     $bodyContent .= "E-Mail: {$email}\n";
     if ($anfrageArt === 'mietanfrage') {
-         $bodyContent .= "Gewünschtes Datum: " . ($datumFormatiert ?: "Nicht angegeben") . "\n";
+         $bodyContent .= "Gewünschtes Datum: " . ($datumFormatiert ?: "Siehe Nachricht") . "\n";
     }
     $bodyContent .= "\nNachricht:\n{$nachricht}";
     

@@ -23,6 +23,8 @@ const Kontakt = () => {
   // /kontakt?datum=anderer öffnet die Anfrage für einen Tag unter der Woche
   const istAndererTag = datumParam === "anderer";
   const [datumError, setDatumError] = useState("");
+  // Lassen sich die freien Termine nicht laden, geht die Mietanfrage auch ohne Datum
+  const [kalenderGestoert, setKalenderGestoert] = useState(false);
   const [wunschDatum, setWunschDatum] = useState(vorgewaehltesDatum);
 
   // State angepasst: 'anfrageArt' steuert das Dropdown, 'betreff' ist das Textfeld
@@ -40,6 +42,7 @@ const Kontakt = () => {
     email: "",
     anfrageArt: "",
     betreff: "",
+    datum: "",
     nachricht: ""
   });
 
@@ -57,6 +60,7 @@ const Kontakt = () => {
       email: "",
       anfrageArt: "",
       betreff: "",
+      datum: "",
       nachricht: ""
     };
 
@@ -73,6 +77,11 @@ const Kontakt = () => {
     // Validierung für Betreff (nur wenn Allgemein ausgewählt ist)
     if (formData.anfrageArt === "allgemein" && !formData.betreff.trim()) {
       newErrors.betreff = "Bitte gib einen Betreff an";
+    }
+
+    // Ein ungültiger Tag hat schon eine eigene Meldung am Datumsfeld
+    if (formData.anfrageArt === "mietanfrage" && !formData.datum && !datumError && !kalenderGestoert) {
+      newErrors.datum = "Bitte wähle einen Termin";
     }
 
     if (!formData.nachricht.trim()) newErrors.nachricht = "Nachricht ist erforderlich";
@@ -94,6 +103,7 @@ const Kontakt = () => {
         anfrageArt: formData.anfrageArt as "mietanfrage" | "allgemein",
         betreff: formData.anfrageArt === "allgemein" ? formData.betreff.trim() : undefined,
         datum: formData.anfrageArt === "mietanfrage" && formData.datum ? formData.datum : undefined,
+        datumUnbekannt: formData.anfrageArt === "mietanfrage" && !formData.datum && kalenderGestoert ? true : undefined,
         nachricht: formData.nachricht.trim(),
       });
 
@@ -117,6 +127,7 @@ const Kontakt = () => {
         email: "",
         anfrageArt: "",
         betreff: "",
+        datum: "",
         nachricht: ""
       });
     } catch {
@@ -212,8 +223,11 @@ const Kontakt = () => {
                           setWunschDatum(date);
                           setDatumError(error);
                           handleInputChange("datum", date);
+                          if (date) setErrors((prev) => ({ ...prev, datum: "" }));
                         }}
+                        onUnavailableChange={setKalenderGestoert}
                       />
+                      {errors.datum && <p className="text-sm text-red-600">{errors.datum}</p>}
                     </div>
                   )}
 

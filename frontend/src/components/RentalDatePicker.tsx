@@ -5,9 +5,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAvailability, useCalendarMonths } from "@/hooks/useCalendarData";
 import { freeDays, isFridayOrSaturday, monthKeyOf, today } from "@/lib/rentalDays";
 
-// Radix-Select erlaubt keinen leeren Wert
-const OPEN = "offen";
-
 const formatDay = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("de-DE", {
     weekday: "long",
@@ -24,9 +21,17 @@ type RentalDatePickerProps = {
   startWithOtherDay?: boolean;
   // error ist gesetzt, solange ein eingegebener Tag nicht angefragt werden kann
   onChange: (date: string, error?: string) => void;
+  // true, solange die freien Termine nicht geladen werden können. Dann geht die Anfrage auch ohne Datum
+  onUnavailableChange?: (unavailable: boolean) => void;
 };
 
-const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onChange }: RentalDatePickerProps) => {
+const RentalDatePicker = ({
+  value,
+  initialDate,
+  startWithOtherDay = false,
+  onChange,
+  onUnavailableChange,
+}: RentalDatePickerProps) => {
   const { months, settings, loading: monthsLoading, error: monthsError } = useCalendarMonths();
   const [monthKey, setMonthKey] = useState("");
   const [isOtherDay, setIsOtherDay] = useState(
@@ -44,6 +49,12 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
     () => (month && !loading && !error ? blocks.flatMap((block) => freeDays(block, isSingleDays)) : []),
     [month, loading, error, blocks, isSingleDays]
   );
+
+  const unavailable = Boolean(monthsError) || (!isOtherDay && Boolean(month) && !loading && Boolean(error));
+  useEffect(() => {
+    onUnavailableChange?.(unavailable);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unavailable]);
 
   const discardPending = () => {
     setTakenDate(pending);
@@ -111,7 +122,7 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
 
   const handleDay = (day: string) => {
     setTakenDate("");
-    onChange(day === OPEN ? "" : day);
+    onChange(day);
   };
 
   if (monthsError) {
@@ -135,7 +146,7 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
 
   return (
     <fieldset className="space-y-2">
-      <legend className="text-sm font-medium text-gray-200">Gewünschtes Datum</legend>
+      <legend className="text-sm font-medium text-gray-200">Gewünschtes Datum *</legend>
       <div className="grid grid-cols-2 gap-1 rounded-md bg-gray-900 p-1">
         {[false, true].map((other) => (
           <label
@@ -198,7 +209,6 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
                   <SelectValue placeholder={dayPlaceholder} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={OPEN}>Noch offen</SelectItem>
                   {days.map((day) => (
                     <SelectItem key={day.iso} value={day.iso}>
                       {formatDay(day.iso)}
@@ -213,7 +223,9 @@ const RentalDatePicker = ({ value, initialDate, startWithOtherDay = false, onCha
               <p className="text-red-400">{formatDay(takenDate)} ist nicht verfügbar. Wähle bitte einen anderen Termin.</p>
             )}
             {month && !loading && !takenDate && error && (
-              <p className="text-red-400">Die Termine für diesen Monat konnten nicht geladen werden.</p>
+              <p className="text-red-400">
+                Die Termine für diesen Monat konnten nicht geladen werden. Schreib dein Wunschdatum einfach in die Nachricht.
+              </p>
             )}
             {month && !loading && !takenDate && !error && days.length === 0 && (
               <p className="text-gray-300">In diesem Monat ist nichts mehr frei.</p>

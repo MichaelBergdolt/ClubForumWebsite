@@ -6,6 +6,8 @@ export interface ContactFormData {
   anfrageArt: "mietanfrage" | "allgemein";
   betreff?: string;
   datum?: string;
+  // Die freien Termine ließen sich nicht laden, das Wunschdatum steht dann in der Nachricht
+  datumUnbekannt?: boolean;
   nachricht: string;
 }
 
