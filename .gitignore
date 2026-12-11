@@ -42,3 +42,6 @@ Thumbs.db
 
 # Google API Credentials
 backend/service-account.json
+
+# Lokale Claude-Code-Einstellungen (Vorschau-Server)
+.claude/
